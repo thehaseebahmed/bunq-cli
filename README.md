@@ -74,6 +74,32 @@ bunq accounts list --include-closed --all   # every account, no pagination
 
 > Name search is not supported — the bunq API does not expose server-side filtering on the accounts endpoint.
 
+### `bunq payments list`
+
+List payments (transactions) on a monetary account, newest first. Paging is
+done against the bunq API itself, so displaying a page does not walk the whole
+history.
+
+```bash
+bunq payments list --account-id 123                  # page 1, 10 payments
+bunq payments list --account-id 123 --page 2         # next older page
+bunq payments list --account-id 123 --page-size 50   # wider page (max 200)
+bunq payments list --account-id 123 --all            # full history
+bunq payments list --account-id 123 --json           # raw Payment objects
+```
+
+The footer tells you which page you are on, and whether older payments exist:
+
+```text
+  Page 1 — older payments available, use --page 2
+  Page 61/61
+```
+
+> The bunq API has no server-side filtering on descriptions, amounts or
+> counterparties — use `--json` and filter locally. Descriptions frequently
+> carry the FX/merchant detail on a second line; the table joins it onto one
+> row, while `--json` returns the field verbatim.
+
 ### `bunq payments draft create`
 
 Create a draft payment. A draft payment must be accepted (see
