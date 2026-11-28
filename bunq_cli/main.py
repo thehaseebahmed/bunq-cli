@@ -1,7 +1,7 @@
 import click
 
 from .commands.accounts import accounts_group
-from .commands.draft_payments import payments_group
+from .commands.payments import payments_group
 from .commands.session import session_group
 
 

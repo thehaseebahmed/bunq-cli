@@ -135,19 +135,13 @@ def _update_status(monetary_account_id: int, draft_payment_id: int, status: str)
         click.echo(f"Draft payment {draft_payment_id} -> {status}.")
 
 
-# ── command groups ───────────────────────────────────────────────────────────
-
-@click.group("payments")
-def payments_group() -> None:
-    """Manage bunq payments."""
-
+# ── command group ────────────────────────────────────────────────────────────
+# The parent `payments` group lives in payments.py; this module only owns the
+# `draft` subgroup it registers there.
 
 @click.group("draft")
 def draft_group() -> None:
     """Manage draft payments (require sender approval before execution)."""
-
-
-payments_group.add_command(draft_group)
 
 
 # ── payments draft create ───────────────────────────────────────────────────
